@@ -122,7 +122,9 @@ function dayInfo(d){
   const sesSum = ss.reduce((a,x)=>a+Math.max(0,Number(x.words)||0),0);
   const total = delta == null ? sesSum : Math.max(delta, sesSum);
   const net = known.length ? known.reduce((a,x) => a + x.delta, 0) : null;
-  return { delta, total, active: total > 0 || ss.length > 0, ss, net, parts };
+  // A day counts toward the streak if you added words, logged a session, or the book changed at all (cuts count too).
+  const moved = known.some(x => x.delta !== 0);
+  return { delta, total, active: total > 0 || ss.length > 0 || moved, ss, net, parts };
 }
 // Vacation and sick days: { "YYYY-MM-DD": {kind:"vacation"|"sick"|null, at} }. kind null means it was cleared.
 const OFF_NAME = {vacation:"Vacation", sick:"Sick day"};
